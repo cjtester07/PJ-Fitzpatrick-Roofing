@@ -1,0 +1,45 @@
+File,Version Number,Updated,Changes
+index-v10.html,v10,2026-05-05 02:00,v10 (CR009): Mobile padding and header visibility fix. Header given flex-shrink:0 and position:relative fallback so it never scrolls away on iOS. chat-wrapper overflow:hidden removed to stop avatar clipping. Side padding increased. Controls bar top offset recalculated. msg-row left margin added to prevent avatar edge clipping on narrow screens.
+index-v10.html,v10,2026-05-05 02:00,v9 (CR008 cont): iOS Safari toolbar overlap fix. body height switched from 100vh to 100dvh (dynamic viewport height) which correctly excludes Safari's bottom browser toolbar. 100vh fallback retained for older browsers. Extra bottom padding added for iOS Safari via supports query.
+index-v10.html,v10,2026-05-05 02:00,v8 (CR008): Mobile nav bar overlap fix. viewport-fit=cover added to meta tag to activate env() variables. input-area and chat-footer padded with env(safe-area-inset-bottom) so the input box clears Android/iOS system navigation buttons.
+index-v10.html,v10,2026-05-05 02:00,"v7 (CR007): Brand color scheme updated to match pjfitz.com. --navy replaced with PJ green #2b5c2b, --navy-light with #367336. Red accent unchanged. All navy refs use CSS vars so one change updates the full UI consistently."
+index-v10.html,v10,2026-05-05 02:00,v6 (CR006): Response legibility formatting. System prompt instructs PJ to separate explanations from follow-up questions with a blank line. formatText() converts \n to <br> and \n\n to paragraph breaks so spacing renders correctly in the chat bubble.
+index-v10.html,v10,2026-05-05 02:00,v5 (CR003): Device-aware More/Less toggle. isMobilePhone() detects phone via userAgent + window width. Truncation only applied on phones; desktop and tablet show full text always.
+index-v10.html,v10,2026-05-05 02:00,"v4 (CR005): Fixed header+controls always visible. Full viewport lock layout — only message area scrolls. Auto-scroll targets message container directly, works on mobile and desktop."
+index-v10.html,v10,2026-05-05 02:00,v3 (CR004): Menu chips shown once after welcome message only. All subsequent bot responses show a single Main Menu button that expands to chips inline when tapped.
+index-v10.html,v10,2026-05-05 02:00,"v2 (CR002): In-chat lead capture. PJ collects name, email, and phone one at a time before redirecting externally. Removed proactive external contact URL from responses."
+index-v10.html,v10,2026-05-05 02:00,"v1: Initial release. PJ AI chatbot for PJ Fitzpatrick. Claude API proxy, Sheets logging, UUID, Main Menu, More/Less toggle, Export transcript, mobile layout."
+appscript-v1.gs,v1,2026-05-04,"v1: Initial release. Logs PJ chatbot conversations to Google Sheets. Columns: UUID, SessionID, Timestamp, Role, Message All writes via GET + URL params. CORS headers included. Sort buttons handled client-side in HTML."
+claude-proxy.js,v1,2026-05-04,v1: Initial release. Proxies Anthropic API calls for PJ chatbot. Keeps API key server-side. Streams not used — simple request/response.
+netlify.toml,v10,2026-05-05 02:00,v10 (CR009): Points to index-v10.html.
+netlify.toml,v10,2026-05-05 02:00,v9 (CR008 cont): Points to index-v9.html.
+netlify.toml,v10,2026-05-05 02:00,v8 (CR008): Points to index-v8.html.
+netlify.toml,v10,2026-05-05 02:00,v7 (CR007): Points to index-v7.html.
+netlify.toml,v10,2026-05-05 02:00,v6 (CR006): Points to index-v6.html.
+netlify.toml,v10,2026-05-05 02:00,v5 (CR003): Points to index-v5.html.
+netlify.toml,v10,2026-05-05 02:00,v4 (CR005): Points to index-v4.html.
+netlify.toml,v10,2026-05-05 02:00,v3 (CR004): Points to index-v3.html.
+netlify.toml,v10,2026-05-05 02:00,v2 (CR002): Points to index-v2.html.
+netlify.toml,v10,2026-05-05 02:00,v1: Initial release. Points to index-v1.html. Defines functions path for Claude proxy.
+index-v11.html,v11,2026-05-05 02:20,v11 (CR011/CR010): Send button and avatar clipping fixed via safe-area-inset-right on input-area and chat-wrapper. interactive-widget=resizes-content added to viewport meta to prevent keyboard from pushing layout on iOS. CR010 applied: headers now carry current version CHANGES only.
+netlify.toml,v11,2026-05-05 02:20,v11 (CR011/CR010): Points to index-v11.html. CR010 slim header applied.
+index-v12.html,v12,2026-05-05 02:35,"v12 (CR012): End conversation hybrid flow. Goodbye message displays, then after 2.5s a Start New Conversation button fades in below it. Tapping resets to welcome state with menu chips. Export transcript remains accessible throughout."
+netlify.toml,v12,2026-05-05 02:35,v12 (CR012): Points to index-v12.html.
+index-v13.html,v13,2026-05-05 02:50,v13 (CR012 cont): Send button and user avatar clipping fixed when keyboard opens on iOS. Fixed pixel padding replaces env() on input-area right side. send-btn gets min-width and explicit margin-right. msg-content-wrap constrained so user avatar is never squeezed off screen during keyboard resize.
+netlify.toml,v13,2026-05-05 02:50,v13 (CR012 cont): Points to index-v13.html.
+index-v14.html,v14,2026-05-05 03:05,v14 (CR012 cont): All env(safe-area-inset-right/left) horizontal calcs replaced with simple fixed pixel values. env() is unreliable during iOS keyboard reflows. Only bottom safe area inset retained as it is unaffected by keyboard width.
+netlify.toml,v14,2026-05-05 03:05,v14 (CR012 cont): Points to index-v14.html.
+index-v15.html,v15,2026-05-05 03:30,"v15 (CR012 cont): Full rebuild as floating chat widget. Removes locked viewport layout that caused iOS keyboard clipping. Chat bubble fixed bottom-right; panel slides up on open. Mobile panel expands to near full-screen. Browser owns the viewport — keyboard behaves naturally. All prior logic, lead capture, menu chips, export, and restart flow retained."
+netlify.toml,v15,2026-05-05 03:30,v15 (CR012 cont): Points to index-v15.html.
+index-v16.html,v16,2026-05-05 03:50,v16 (CR012 cont): Keyboard-aware panel repositioning on iOS. Input focus switches panel to full-screen mode so keyboard pushes content up naturally. Blur restores floating position. Desktop unaffected. Transition eased for smooth switching.
+netlify.toml,v16,2026-05-05 03:50,v16 (CR012 cont): Points to index-v16.html.
+index-v17.html,v17,2026-05-05 04:10,"v17 (CR012 cont): Visual Viewport API input positioning on iOS. Input row extracted from panel on mobile, rendered as a separate fixed element. window.visualViewport tracks exact keyboard height and repositions input above it in real time. meta interactive-widget=overlays-content stops viewport shrink. Panel messages pad-bottom updates to match."
+netlify.toml,v17,2026-05-05 04:10,v17 (CR012 cont): Points to index-v17.html.
+index-v18.html,v18,2026-05-07 09:00,v18 (CR012 cont): Panel expands to near full-screen on Start. Removes all viewport/keyboard complexity. Input stays inside panel. .expanded class animates panel on conversation start; collapses on end or panel close. Clean build from v15 base.
+netlify.toml,v18,2026-05-07 09:00,v18 (CR012 cont): Points to index-v18.html.
+index-v19.html,v19,2026-05-07 09:30,v19 (CR012 cont): Scrolling page layout on mobile. Panel leaves position:fixed on phones — renders as normal document flow so iOS keyboard pushes page up naturally. Desktop keeps floating fixed panel. Mobile gets full-page chat experience with a sticky bottom bar to open/close instead of bubble.
+netlify.toml,v19,2026-05-07 09:30,v19 (CR012 cont): Points to index-v19.html.
+index-v20.html,v20,2026-05-07 09:45,"v20 (CR012 cont): Fixed viewport width=600 forces iOS to treat page as desktop-width, making keyboard behavior stable. Font sizes, tap targets, and spacing scaled up so content remains readable and usable at the zoomed-out canvas."
+netlify.toml,v20,2026-05-07 09:45,v20 (CR012 cont): Points to index-v20.html.
+index-v21.html,v21,2026-05-07 10:00,v21 (CR012 cont): Bare-bones mobile layout. No fixed/sticky/ height constraints on mobile. Chat is a plain scrolling page. Input is the last element — iOS scrolls to it natively when keyboard opens. Desktop keeps floating panel.
+netlify.toml,v21,2026-05-07 10:00,v21 (CR012 cont): Points to index-v21.html.
